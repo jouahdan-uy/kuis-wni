@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tes WNI 🇮🇩</title>
+    <link rel="stylesheet" href="./style..css">
+    <link rel="icon" href="./media/favicon.png" type="image/png">
+</head>
+<body>
+    <!-- Card Utama (Glassmorphism) -->
+    <div id="main-card" class="glass-card card-enter">
+        
+        <!-- Layar 1: Intro -->
+        <div id="intro-screen" class="screen">
+            <h1>🇮🇩 Ujian Nasional Jalur Mandiri 🇮🇩</h1>
+            <p>Sudah siap tes seberapa WNI diri lo?</p>
+            <button id="start-btn" class="btn-primary">Mulai Sekarang</button>
+        </div>
+
+        <!-- Layar 2: Loading API -->
+        <div id="loading-screen" class="screen hidden">
+            <p class="loading-text">Mengambil soal dari pusat...</p>
+        </div>
+
+        <!-- Layar 3: Area Kuis -->
+        <div id="quiz-screen" class="screen hidden">
+            <div class="quiz-header">
+                <span id="question-counter">Soal 1/20</span>
+            </div>
+            <h2 id="question-text">Pertanyaan memuat...</h2>
+            <div id="options-container">
+                <!-- Tombol pilihan masuk ke sini via JS -->
+            </div>
+        </div>
+
+        <!-- Layar 4: Hasil -->
+        <div id="result-screen" class="screen hidden">
+            <h2>Skor Lo: <span id="final-score">0</span></h2>
+            <div class="stats">
+                <p>✅ Benar: <span id="correct-count">0</span></p>
+                <p>❌ Salah: <span id="wrong-count">0</span></p>
+            </div>
+            <div class="wni-status">
+                <h3>Kecocokan WNI: <span id="wni-percentage">0</span>%</h3>
+                <p id="sarcastic-comment" class="roast-text">Memuat hasil...</p>
+            </div>
+            <button id="restart-btn" class="btn-primary">Ulangi Tes (Kalo Muka Tembok)</button>
+        </div>
+
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>

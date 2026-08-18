@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    /* Gradasi Miring Smooth Merah Putih Elegan */
+    background: linear-gradient(135deg, #ff4b4b, #ff9090, #ffffff);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- GLASSMORPHISM CARD --- */
+.glass-card {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 20px;
+    padding: 40px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    text-align: center;
+    color: #333;
+}
+
+/* --- ANIMASI MASUK (Jatuh dari atas lalu membesar) --- */
+.card-enter {
+    animation: dropZoom 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes dropZoom {
+    0% { transform: translateY(-100vh) scale(0.1); opacity: 0; }
+    50% { transform: translateY(20px) scale(1.05); opacity: 1; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* --- PENGATURAN LAYAR --- */
+.screen { display: none; }
+.screen.active { 
+    display: block; 
+    animation: fadeInBounce 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes fadeInBounce {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* --- TOMBOL --- */
+.btn-primary {
+    background: linear-gradient(45deg, #e63946, #d90429);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    width: 100%;
+}
+.btn-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(217, 4, 41, 0.4);
+}
+
+#options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.option-btn {
+    background: rgba(255, 255, 255, 0.7);
+    border: 2px solid white;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    color: #333;
+}
+
+.option-btn:hover {
+    background: white;
+    transform: translateX(10px); /* Efek geser dikit pas di hover */
+}
+
+/* --- ANIMASI BENAR / SALAH --- */
+.correct-anim {
+    background: #2a9d8f !important;
+    color: white !important;
+    border-color: #2a9d8f !important;
+    animation: pulseCorrect 0.5s;
+}
+
+.wrong-anim {
+    background: #e63946 !important;
+    color: white !important;
+    border-color: #e63946 !important;
+    animation: shakeWrong 0.4s;
+}
+
+@keyframes pulseCorrect {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+@keyframes shakeWrong {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-10px); }
+    40%, 80% { transform: translateX(10px); }
+}
+
+.roast-text {
+    margin-top: 15px;
+    font-size: 14px;
+    font-style: italic;
+    font-weight: 800;
+    color: #d90429;
+}

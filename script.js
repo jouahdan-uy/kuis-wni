@@ -1,5 +1,4 @@
 // --- 1. BANK SOAL (MOCK API DATA) ---
-// Gw bikin 25 soal, nanti JS bakal milih 20 soal secara acak tiap sesi
 const questionBank = [
     { q: "Siapa penjahit bendera Sang Saka Merah Putih?", opts: ["Megawati", "Fatmawati", "Kartini", "Cut Nyak Dien"], a: "Fatmawati" },
     { q: "Dimana teks proklamasi dibacakan?", opts: ["Monas", "Gedung Sate", "Jl. Pegangsaan Timur 56", "Istana Bogor"], a: "Jl. Pegangsaan Timur 56" },
@@ -41,33 +40,32 @@ const screens = {
     result: document.getElementById('result-screen')
 };
 
+// Variabel Audio
+const audioCorrect = document.getElementById('audio-correct');
+const audioWrong = document.getElementById('audio-wrong');
+const audioComplete = document.getElementById('audio-complete');
+
 // --- 3. FUNGSI PINDAH LAYAR (DENGAN ANIMASI) ---
 function switchScreen(screenName) {
-    // Matikan semua layar
     Object.values(screens).forEach(screen => {
         screen.classList.remove('active');
-        // Hack kecil biar animasi jalan lagi pas display diubah
-        void screen.offsetWidth; 
+        void screen.offsetWidth; // Hack DOM Reflow untuk re-trigger animasi CSS
     });
-    // Nyalakan layar yang dituju
     screens[screenName].classList.add('active');
 }
 
 // --- 4. MOCK API FETCHING ---
-// Ini yang lu bilang ke guru: "Pakai Asynchronous fetch dengan jeda waktu"
 async function fetchQuestionsFromAPI() {
     switchScreen('loading');
     
-    // Simulasi delay jaringan API (1.5 detik)
+    // Simulasi delay jaringan (1.5 detik)
     await new Promise(resolve => setTimeout(resolve, 1500));
     
-    // Ngacak array pakai metode Sort & Random (Fisher-Yates versi ringkas)
+    // Acak bank soal dan ambil 20 saja
     const shuffled = questionBank.sort(() => 0.5 - Math.random());
-    
-    // Ambil 20 soal saja sesuai request lu
     quizData = shuffled.slice(0, 20); 
     
-    // Acak juga pilihan gandanya biar gak gampang ditebak
+    // Acak pilihan ganda
     quizData.forEach(item => {
         item.opts = item.opts.sort(() => 0.5 - Math.random());
     });
@@ -89,14 +87,17 @@ function loadQuestion() {
     document.getElementById('question-counter').innerText = `Soal ${currentQ + 1}/20`;
     document.getElementById('question-text').innerText = qData.q;
     
-    const optionsContainer = document.getElementById('options-container');
-    optionsContainer.innerHTML = ''; // Bersihkan opsi lama
+    // 👇 TAMBAHKAN RUMUS PROGRES BAR INI 👇
+    const progressPercentage = ((currentQ + 1) / quizData.length) * 100;
+    document.getElementById('progress-bar-fill').style.width = `${progressPercentage}%`;
+    // -------------------------------------
 
-    // Bikin tombol untuk tiap opsi
+    const optionsContainer = document.getElementById('options-container');
+    optionsContainer.innerHTML = ''; 
+
     qData.opts.forEach(opt => {
         const btn = document.createElement('button');
         btn.classList.add('option-btn');
-        // Tambahin animasi masuk (bounce in) ke tiap tombol dengan delay beda-beda
         btn.style.animation = `fadeInBounce 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards`;
         btn.innerText = opt;
         btn.onclick = () => checkAnswer(btn, opt, qData.a);
@@ -107,16 +108,30 @@ function loadQuestion() {
 function checkAnswer(selectedBtn, selectedText, correctText) {
     const allBtns = document.querySelectorAll('.option-btn');
     
-    // Matikan klik biar user gak spam
+    // Matikan klik sementara biar user gak spam klik
     allBtns.forEach(btn => btn.style.pointerEvents = 'none');
 
+    // Cek Jawaban dan Putar Audio
     if (selectedText === correctText) {
         selectedBtn.classList.add('correct-anim');
         correctAns++;
+        
+        // Putar suara benar
+        if(audioCorrect) {
+            audioCorrect.currentTime = 0;
+            audioCorrect.play();
+        }
     } else {
         selectedBtn.classList.add('wrong-anim');
         wrongAns++;
-        // Kasih tau mana yang bener
+        
+        // Putar suara salah
+        if(audioWrong) {
+            audioWrong.currentTime = 0;
+            audioWrong.play();
+        }
+        
+        // Kasih tau mana jawaban yang bener
         allBtns.forEach(btn => {
             if (btn.innerText === correctText) {
                 btn.style.backgroundColor = "#2a9d8f";
@@ -126,11 +141,10 @@ function checkAnswer(selectedBtn, selectedText, correctText) {
         });
     }
 
-    // Delay 1.2 detik sebelum pindah soal (Biar keliatan hidup animasinya)
+    // Delay 1.2 detik sebelum pindah soal
     setTimeout(() => {
         currentQ++;
         if (currentQ < quizData.length) {
-            // Efek ganti soal, bikin container kedip dikit
             document.getElementById('quiz-screen').classList.remove('active');
             void document.getElementById('quiz-screen').offsetWidth;
             document.getElementById('quiz-screen').classList.add('active');
@@ -144,6 +158,11 @@ function checkAnswer(selectedBtn, selectedText, correctText) {
 // --- 6. LOGIKA HASIL & ROASTING ---
 function showResult() {
     switchScreen('result');
+
+    if (audioComplete) {
+        audioComplete.currentTime = 0;
+        audioComplete.play();
+    }
     
     const totalQuestions = quizData.length;
     const score = (correctAns / totalQuestions) * 100;
@@ -153,7 +172,6 @@ function showResult() {
     document.getElementById('wrong-count').innerText = wrongAns;
     document.getElementById('wni-percentage').innerText = score;
 
-    // Logika Roasting Nyelekit
     const roastEl = document.getElementById('sarcastic-comment');
     if (score >= 0 && score <= 30) {
         roastEl.innerText = '"Cabut ke negara lain aja sono, di sini bukan tempat lo. KTP lo mending dibakar aja jadi abu."';
@@ -166,8 +184,9 @@ function showResult() {
     }
 }
 
-// --- 7. EVENT LISTENERS ---
+// --- 7. EVENT LISTENERS & INISIALISASI ---
 document.getElementById('start-btn').addEventListener('click', fetchQuestionsFromAPI);
 document.getElementById('restart-btn').addEventListener('click', () => switchScreen('intro'));
+
 // Panggil layar intro saat web pertama kali dibuka
 switchScreen('intro');

@@ -4,10 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tes WNI 🇮🇩</title>
-    <link rel="stylesheet" href="./style..css">
+    <link rel="stylesheet" href="./style.css">
     <link rel="icon" href="./media/favicon.png" type="image/png">
 </head>
 <body>
+
+    
     <!-- Card Utama (Glassmorphism) -->
     <div id="main-card" class="glass-card card-enter">
         
@@ -25,6 +27,9 @@
 
         <!-- Layar 3: Area Kuis -->
         <div id="quiz-screen" class="screen hidden">
+            <div class="progress-container">
+    <div class="progress-bar" id="progress-bar-fill"></div>
+</div>
             <div class="quiz-header">
                 <span id="question-counter">Soal 1/20</span>
             </div>
@@ -50,6 +55,10 @@
 
     </div>
 
-    <script src="./script.js"></script>
+    <audio id="audio-correct" src="./correct.mp3"></audio>
+<audio id="audio-wrong" src="./wrong.mp3"></audio>
+<audio id="audio-complete" src="./finish.mp3"></audio>
+
+<script src="./script.js"></script>
 </body>
 </html>
